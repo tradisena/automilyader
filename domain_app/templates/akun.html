@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akun | Auto Click - Auto Milyader</title>
+    <style>
+        /* --- BASE STYLES --- */
+        :root {
+            --primary: #10B981; 
+            --bg-color: #F3F4F6;
+            --text-dark: #1F2937;
+            --text-gray: #6B7280;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+            --danger: #EF4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #e5e7eb; 
+            color: var(--text-dark);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .mobile-container {
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            padding-bottom: 70px; 
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* --- HEADER AKUN --- */
+        .header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            /* Membuat lengkungan di bawah */
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            padding-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* --- PROFIL KARTU --- */
+        .profile-card {
+            background-color: var(--white);
+            margin: -30px 20px 20px 20px; /* Menimpa header hijau */
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .avatar-large {
+            width: 70px;
+            height: 70px;
+            background-color: #D1FAE5;
+            color: var(--primary);
+            border-radius: 50%;
+            font-size: 30px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 10px auto;
+            border: 4px solid var(--white);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .profile-card h2 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .profile-card p {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-bottom: 12px;
+        }
+
+        .badge-plan {
+            background-color: #FEF3C7;
+            color: #D97706;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        /* --- MENU LIST SETTINGS --- */
+        .menu-group {
+            background-color: var(--white);
+            margin: 0 20px 20px 20px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: background 0.2s;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:active {
+            background-color: var(--bg-color);
+        }
+
+        .menu-icon {
+            font-size: 20px;
+            margin-right: 15px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .menu-text {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .menu-arrow {
+            color: var(--text-gray);
+            font-size: 16px;
+        }
+
+        .text-danger {
+            color: var(--danger) !important;
+        }
+
+        /* --- BOTTOM NAVIGATION --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: var(--text-gray);
+            text-align: center;
+            font-size: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item .icon {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="mobile-container">
+    
+    <header class="header">
+        <h1>Akun Saya</h1>
+    </header>
+
+    <div class="profile-card">
+        <div class="avatar-large">P</div>
+        <h2>Pengguna Milyader</h2>
+        <p>admin@automilyader.com</p>
+        <div class="badge-plan">⭐ Paket VIP Milyader</div>
+    </div>
+
+    <div class="menu-group">
+        <a href="#" class="menu-item">
+            <div class="menu-icon">👤</div>
+            <div class="menu-text">Edit Profil</div>
+            <div class="menu-arrow">›</div>
+        </a>
+        <a href="#" class="menu-item">
+            <div class="menu-icon">💳</div>
+            <div class="menu-text">Tagihan & Langganan</div>
+            <div class="menu-arrow">›</div>
+        </a>
+        <a href="#" class="menu-item">
+            <div class="menu-icon">🔑</div>
+            <div class="menu-text">API Keys & Integrasi</div>
+            <div class="menu-arrow">›</div>
+        </a>
+    </div>
+
+    <div class="menu-group">
+        <a href="#" class="menu-item">
+            <div class="menu-icon">📚</div>
+            <div class="menu-text">Panduan & Tutorial</div>
+            <div class="menu-arrow">›</div>
+        </a>
+        <a href="#" class="menu-item">
+            <div class="menu-icon">🎧</div>
+            <div class="menu-text">Hubungi CS</div>
+            <div class="menu-arrow">›</div>
+        </a>
+        <a href="#" class="menu-item">
+            <div class="menu-icon">⚙️</div>
+            <div class="menu-text">Pengaturan Aplikasi</div>
+            <div class="menu-arrow">›</div>
+        </a>
+    </div>
+
+    <div class="menu-group">
+        <a href="#" class="menu-item">
+            <div class="menu-icon">🚪</div>
+            <div class="menu-text text-danger">Keluar (Logout)</div>
+        </a>
+    </div>
+
+    <br><br>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <div class="icon">🏠</div>
+            <span>Home</span>
+        </a>
+        <a href="pesan.html" class="nav-item">
+            <div class="icon">✉️</div>
+            <span>Pesan</span>
+        </a>
+        <a href="automation.html" class="nav-item">
+            <div class="icon">⚡</div>
+            <span>Automasi</span>
+        </a>
+        <a href="akun.html" class="nav-item active">
+            <div class="icon">👤</div>
+            <span>Akun</span>
+        </a>
+    </nav>
+
+</div>
+
+</body>
+</html>

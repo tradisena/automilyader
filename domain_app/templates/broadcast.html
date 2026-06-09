@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Broadcast | Auto Click - Auto Milyader</title>
+    <style>
+        /* --- BASE STYLES --- */
+        :root {
+            --primary: #10B981; 
+            --primary-dark: #059669;
+            --bg-color: #F3F4F6;
+            --text-dark: #1F2937;
+            --text-gray: #6B7280;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #e5e7eb; 
+            color: var(--text-dark);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .mobile-container {
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            padding-bottom: 80px; /* Space for sticky button */
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* --- HEADER --- */
+        .header {
+            background-color: var(--white);
+            color: var(--text-dark);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 24px;
+            margin-right: 15px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* --- TABS --- */
+        .tabs {
+            display: flex;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 56px;
+            z-index: 9;
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-gray);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* --- FORM CONTENT --- */
+        .content-area {
+            padding: 15px 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            background-color: var(--white);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .form-select, .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-dark);
+            background-color: #F9FAFB;
+            outline: none;
+        }
+
+        .form-select:focus, .form-input:focus, .form-textarea:focus {
+            border-color: var(--primary);
+            background-color: var(--white);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* --- TOOLBAR PESAN --- */
+        .message-toolbar {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+        }
+
+        .tool-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: var(--text-gray);
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .tool-tag {
+            background-color: #E0E7FF;
+            color: #4338CA;
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: auto; /* Dorong ke kanan */
+        }
+
+        /* --- DELAY & SCHEDULE SETTINGS --- */
+        .inline-group {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .inline-group .form-group {
+            flex: 1;
+            margin-bottom: 0;
+            padding: 10px;
+        }
+
+        /* --- FIXED BOTTOM ACTION --- */
+        .bottom-action {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--white);
+            padding: 15px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background-color: var(--white);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-primary:active {
+            background-color: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+
+<div class="mobile-container">
+    
+    <header class="header">
+        <a href="index.html" class="back-btn">‹</a>
+        <h1>Kirim Broadcast</h1>
+    </header>
+
+    <div class="tabs">
+        <div class="tab active">Buat Pesan</div>
+        <div class="tab">Riwayat</div>
+    </div>
+
+    <div class="content-area">
+        
+        <div class="form-group">
+            <label class="form-label">Kirim Dari Device</label>
+            <select class="form-select" style="margin-bottom: 12px;">
+                <option>📱 WA Utama CS (+62 812...)</option>
+            </select>
+
+            <label class="form-label">Target Penerima</label>
+            <select class="form-select">
+                <option>👥 Grup Reseller VIP (150 Kontak)</option>
+                <option>👥 Semua Kontak (1,204 Kontak)</option>
+                <option>🏷️ Label: Prospek Baru (45 Kontak)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Isi Pesan</label>
+            <textarea class="form-textarea" placeholder="Ketik pesan promosi atau sapaan di sini..."></textarea>
+            
+            <div class="message-toolbar">
+                <button class="tool-btn" title="Tambah Emoji">😀</button>
+                <button class="tool-btn" title="Lampirkan Gambar">📎</button>
+                <button class="tool-btn" title="Bold"><b>B</b></button>
+                <button class="tool-tag">+ [Nama]</button>
+            </div>
+        </div>
+
+        <div class="inline-group">
+            <div class="form-group">
+                <label class="form-label">Jeda (Detik)</label>
+                <input type="number" class="form-input" value="5" placeholder="Min 5">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Jadwal</label>
+                <input type="datetime-local" class="form-input" style="font-size: 12px;">
+            </div>
+        </div>
+        <p style="font-size: 11px; color: var(--text-gray); margin-top: 10px; text-align: center;">
+            *Biarkan jadwal kosong untuk mengirim sekarang.
+        </p>
+
+    </div>
+
+    <div class="bottom-action">
+        <button class="btn btn-outline">Simpan Draft</button>
+        <button class="btn btn-primary">Kirim Broadcast 🚀</button>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+# Python
+
+**pycache**/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# Virtual Environment
+
+venv/
+.env/
+.venv/
+
+# Environment Variables
+
+.env
+.env.*
+*.env
+
+# Database
+
+*.db
+*.sqlite
+*.sqlite3
+
+# Data
+data/database/
+data/whatsapp_sessions/
+
+# Flask
+
+instance/
+.flaskenv
+
+# VSCode
+
+.vscode/
+
+# Windows
+
+Thumbs.db
+Desktop.ini
+
+# Docker
+
+docker-data/
+volumes/
+
+# WhatsApp Session
+
+sessions/
+session/
+auth_info/
+auth_info_baileys/
+tokens/
+storage/
+domain_whatsapp_api/data/whatsapp_sessions/
+
+# Uploads
+
+uploads/
+temp/
+tmp/
+
+# Secrets
+
+secret.json
+credentials.json
+service-account.json
+
+# NodeJS
+
+node_modules/
+
+# Cache
+
+.cache/
+pytest_cache/
+
+# Backup
+
+backup/
+backups/
+*.bak
+*.zip
+
+# SSL
+
+*.pem
+*.key
+*.crt
+
+# Logs
+
+logs/
+*.log

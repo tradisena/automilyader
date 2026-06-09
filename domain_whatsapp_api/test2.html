@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WA Connect — Demo App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg:        #0a0f14;
+            --surface:   #111920;
+            --border:    #1e2d3a;
+            --accent:    #25d366;
+            --accent2:   #128c7e;
+            --danger:    #ef4444;
+            --warn:      #f59e0b;
+            --text:      #e2e8f0;
+            --muted:     #4a6070;
+            --mono:      'JetBrains Mono', monospace;
+            --sans:      'Inter', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── TOP NAV ── */
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 32px;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: -0.3px;
+        }
+        .nav-brand .dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: var(--muted);
+            transition: background 0.3s;
+        }
+        .nav-brand .dot.live { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+        .nav-pill {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        /* ── MAIN LAYOUT ── */
+        main {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 0;
+            height: calc(100vh - 57px);
+            overflow: hidden;
+        }
+
+        /* ── SIDEBAR (kiri) ── */
+        .sidebar {
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 24px 20px;
+            gap: 20px;
+        }
+
+        .section-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        /* ── SETUP CARD ── */
+        .setup-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .setup-card.highlighted { border-color: var(--accent2); }
+
+        label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-bottom: 5px;
+            margin-top: 12px;
+        }
+        label:first-of-type { margin-top: 0; }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 9px 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: var(--sans);
+            font-size: 0.88rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus { border-color: var(--accent); }
+
+        .eye-wrap { position: relative; }
+        .eye-wrap input { padding-right: 36px; }
+        .eye-btn {
+            position: absolute; right: 10px; top: 50%;
+            transform: translateY(-50%);
+            background: none; border: none;
+            color: var(--muted); cursor: pointer; font-size: 0.85rem;
+            padding: 0;
+        }
+
+        /* ── BUTTONS ── */
+        .btn {
+            display: block; width: 100%;
+            padding: 10px 16px;
+            border: none; border-radius: 8px;
+            font-family: var(--sans);
+            font-size: 0.88rem; font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.15s, transform 0.1s;
+            margin-top: 14px;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-primary { background: var(--accent); color: #000; }
+        .btn-primary:hover { opacity: 0.88; }
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-danger:hover { opacity: 0.85; }
+
+        /* ── STATUS BADGE ── */
+        .status-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 8px 12px;
+            background: var(--surface);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        .status-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--muted); flex-shrink: 0;
+        }
+        .status-dot.connecting { background: var(--warn); animation: pulse 1.2s infinite; }
+        .status-dot.qr        { background: #3b82f6; animation: pulse 1.2s infinite; }
+        .status-dot.connected { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+        .status-dot.logged_out { background: var(--danger); }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .status-text { font-size: 0.82rem; color: var(--muted); }
+        .status-text strong { color: var(--text); }
+
+        /* ── QR AREA ── */
+        .qr-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+            padding: 20px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+        .qr-container.show { display: flex; }
+        .qr-container img {
+            width: 200px; height: 200px;
+            border-radius: 10px;
+            border: 3px solid var(--accent);
+        }
+        .qr-hint {
+            font-size: 0.75rem;
+            color: var(--muted);
+            text-align: center;
+            line-height: 1.5;
+        }
+        .qr-hint strong { color: var(--accent); }
+
+        /* ── CONTENT (kanan) ── */
+        .content {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* ── TABS ── */
+        .tabs {
+            display: flex;
+            gap: 2px;
+            padding: 12px 24px 0;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+        }
+        .tab {
+            padding: 9px 18px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--muted);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: color 0.15s, border-color 0.15s;
+            border-radius: 4px 4px 0 0;
+        }
+        .tab:hover { color: var(--text); }
+        .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+        /* ── TAB PANELS ── */
+        .panel { display: none; flex: 1; overflow: hidden; }
+        .panel.active { display: flex; flex-direction: column; }
+
+        /* ── KIRIM PESAN PANEL ── */
+        .send-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            flex: 1;
+            overflow: hidden;
+        }
+        .send-form {
+            padding: 28px;
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            overflow-y: auto;
+        }
+        .send-form h2 { font-size: 1rem; font-weight: 600; margin-bottom: 20px; }
+
+        .field { margin-bottom: 16px; }
+        .field label { margin-top: 0; margin-bottom: 6px; }
+
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: var(--sans);
+            font-size: 0.88rem;
+            resize: vertical;
+            min-height: 120px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        textarea:focus { border-color: var(--accent); }
+
+        .char-count {
+            text-align: right;
+            font-size: 0.72rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* ── LOG PANEL (kanan send) ── */
+        .send-log {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .send-log h3 { font-size: 0.85rem; font-weight: 600; margin-bottom: 14px; color: var(--muted); }
+        .log-scroll {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .log-item {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border-left: 3px solid var(--border);
+            background: var(--surface);
+            font-size: 0.8rem;
+        }
+        .log-item.success { border-left-color: var(--accent); }
+        .log-item.error   { border-left-color: var(--danger); }
+        .log-item .log-time { color: var(--muted); font-family: var(--mono); font-size: 0.72rem; }
+        .log-item .log-msg  { color: var(--text); margin-top: 3px; }
+        .log-item .log-to   { color: var(--muted); font-size: 0.75rem; margin-top: 2px; }
+
+        .log-empty {
+            flex: 1; display: flex; align-items: center; justify-content: center;
+            color: var(--muted); font-size: 0.82rem; flex-direction: column; gap: 8px;
+        }
+        .log-empty .icon { font-size: 2rem; opacity: 0.3; }
+
+        /* ── KONTAK PANEL ── */
+        .contact-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 24px;
+            gap: 16px;
+        }
+        .contact-toolbar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .contact-toolbar input {
+            flex: 1;
+        }
+        .contact-toolbar button {
+            padding: 9px 18px;
+            background: var(--accent);
+            color: #000;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        .contact-stats {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+        .contact-stats strong { color: var(--accent); }
+
+        .contact-grid {
+            flex: 1;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            align-content: start;
+        }
+        .contact-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: border-color 0.15s;
+            cursor: default;
+        }
+        .contact-card:hover { border-color: var(--accent2); }
+        .avatar {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: var(--accent2);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.85rem; color: #fff;
+            flex-shrink: 0;
+        }
+        .contact-info { overflow: hidden; }
+        .contact-name {
+            font-size: 0.82rem;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .contact-num {
+            font-size: 0.72rem;
+            color: var(--muted);
+            font-family: var(--mono);
+        }
+
+        /* ── EMPTY STATES ── */
+        .empty-state {
+            flex: 1; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            color: var(--muted); gap: 10px;
+        }
+        .empty-state .icon { font-size: 2.5rem; opacity: 0.25; }
+        .empty-state p { font-size: 0.85rem; text-align: center; max-width: 240px; line-height: 1.6; }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+        /* ── TOAST ── */
+        #toast {
+            position: fixed; bottom: 24px; right: 24px;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.2s, transform 0.2s;
+            z-index: 999;
+        }
+        #toast.show { opacity: 1; transform: translateY(0); }
+        #toast.success { background: var(--accent); color: #000; }
+        #toast.error   { background: var(--danger);  color: #fff; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            main { grid-template-columns: 1fr; }
+            .sidebar { height: auto; }
+            .send-panel { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-brand">
+        <div class="dot" id="navDot"></div>
+        WA Connect
+    </div>
+    <span class="nav-pill" id="navService">localhost:3001</span>
+</nav>
+
+<main>
+
+    <!-- ══ SIDEBAR ══ -->
+    <aside class="sidebar">
+
+        <!-- Setup koneksi -->
+        <div>
+            <div class="section-label">Konfigurasi Service</div>
+            <div class="setup-card highlighted">
+                <label>URL WhatsApp API Service</label>
+                <input type="text" id="serviceUrl" value="http://localhost:3001/api/wa" />
+
+                <label>API Key</label>
+                <div class="eye-wrap">
+                    <input type="password" id="apiKey" placeholder="Masukkan API Key..." />
+                    <button class="eye-btn" onclick="toggleKey()" title="Tampilkan/sembunyikan">👁</button>
+                </div>
+
+                <label>Nama Sesi</label>
+                <input type="text" id="sessionName" value="demo01" />
+
+                <button class="btn btn-primary" onclick="connectSession()">Hubungkan WA</button>
+                <button class="btn btn-ghost" onclick="disconnectSession()">Putuskan Sesi</button>
+            </div>
+        </div>
+
+        <!-- Status -->
+        <div>
+            <div class="section-label">Status Koneksi</div>
+            <div class="status-row">
+                <div class="status-dot" id="statusDot"></div>
+                <div class="status-text">
+                    <strong id="statusLabel">Belum terhubung</strong><br>
+                    <span id="statusSub">Isi konfigurasi lalu tekan Hubungkan WA</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Code -->
+        <div class="qr-container" id="qrContainer">
+            <img id="qrImg" src="" alt="QR Code WhatsApp" />
+            <p class="qr-hint">
+                Buka WhatsApp di HP →<br>
+                <strong>Perangkat Tertaut → Tautkan Perangkat</strong><br>
+                lalu scan kode ini
+            </p>
+        </div>
+
+    </aside>
+
+    <!-- ══ CONTENT ══ -->
+    <div class="content">
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('send', this)">Kirim Pesan</div>
+            <div class="tab" onclick="switchTab('contacts', this)">Kontak</div>
+        </div>
+
+        <!-- ── PANEL: KIRIM PESAN ── -->
+        <div class="panel active" id="panel-send">
+            <div class="send-panel">
+
+                <div class="send-form">
+                    <h2>Kirim Pesan WhatsApp</h2>
+
+                    <div class="field">
+                        <label>Nomor Tujuan</label>
+                        <input type="text" id="sendNumber" placeholder="628123456789 atau 08123456789" />
+                    </div>
+
+                    <div class="field">
+                        <label>Pesan</label>
+                        <textarea id="sendMessage" placeholder="Tulis pesan..." oninput="updateChar()"></textarea>
+                        <div class="char-count"><span id="charCount">0</span> karakter</div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="sendMessage()">Kirim Sekarang</button>
+                </div>
+
+                <div class="send-log">
+                    <h3>Log Pengiriman</h3>
+                    <div class="log-scroll" id="logScroll">
+                        <div class="log-empty" id="logEmpty">
+                            <div class="icon">📭</div>
+                            <p>Belum ada pesan yang dikirim. Log akan muncul di sini.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ── PANEL: KONTAK ── -->
+        <div class="panel" id="panel-contacts">
+            <div class="contact-panel">
+                <div class="contact-toolbar">
+                    <input type="text" id="searchContact" placeholder="Cari nama atau nomor..." oninput="filterContacts()" />
+                    <button onclick="loadContacts()">Muat Kontak</button>
+                </div>
+                <div class="contact-stats" id="contactStats">Tekan "Muat Kontak" setelah WA terhubung.</div>
+                <div class="contact-grid" id="contactGrid">
+                    <div class="empty-state" style="grid-column:1/-1">
+                        <div class="icon">👥</div>
+                        <p>Kontak WA akan tampil di sini setelah dimuat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════
+let pollingTimer   = null;
+let allContacts    = [];
+let logCount       = 0;
+
+// ══════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════
+function getConfig() {
+    return {
+        url:     document.getElementById('serviceUrl').value.trim().replace(/\/$/, ''),
+        key:     document.getElementById('apiKey').value.trim(),
+        session: document.getElementById('sessionName').value.trim()
+    };
+}
+
+function headers(key) {
+    return { 'Content-Type': 'application/json', 'x-api-key': key };
+}
+
+function toast(msg, type = 'success') {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = `show ${type}`;
+    setTimeout(() => { el.className = ''; }, 2800);
+}
+
+function toggleKey() {
+    const el = document.getElementById('apiKey');
+    el.type = el.type === 'password' ? 'text' : 'password';
+}
+
+function switchTab(name, el) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById(`panel-${name}`).classList.add('active');
+}
+
+function updateChar() {
+    const len = document.getElementById('sendMessage').value.length;
+    document.getElementById('charCount').textContent = len;
+}
+
+// ══════════════════════════════════════════════
+// STATUS UI
+// ══════════════════════════════════════════════
+function setStatus(status, sub) {
+    const dot   = document.getElementById('statusDot');
+    const label = document.getElementById('statusLabel');
+    const sub_  = document.getElementById('statusSub');
+    const nav   = document.getElementById('navDot');
+    const qr    = document.getElementById('qrContainer');
+
+    dot.className = `status-dot ${status}`;
+
+    const map = {
+        connecting: 'Menghubungkan...',
+        qr:         'Scan QR Code',
+        connected:  'Terhubung ✓',
+        logged_out: 'Terputus',
+        error:      'Error',
+        idle:       'Belum terhubung'
+    };
+
+    label.textContent = map[status] || status;
+    sub_.textContent  = sub || '';
+
+    nav.className = `dot ${status === 'connected' ? 'live' : ''}`;
+
+    // Tampilkan QR hanya saat status qr
+    if (status !== 'qr') {
+        qr.classList.remove('show');
+    }
+}
+
+// ══════════════════════════════════════════════
+// POLLING STATUS
+// ══════════════════════════════════════════════
+async function fetchStatus() {
+    const { url, key, session } = getConfig();
+    if (!key || !session) return;
+
+    try {
+        const r    = await fetch(`${url}/status/${session}`, { headers: headers(key) });
+        const data = await r.json();
+
+        if (!r.ok) {
+            setStatus('error', data.message || 'Cek API Key');
+            return;
+        }
+
+        const status = data.status;
+        const subMap = {
+            connecting: 'Menunggu QR dari server...',
+            qr:         'Arahkan kamera WA ke QR di bawah',
+            connected:  `Terhubung sejak ${data.connectedAt ? new Date(data.connectedAt).toLocaleTimeString('id') : '-'}`,
+            logged_out: 'Sesi berakhir. Hubungkan ulang.'
+        };
+
+        setStatus(status, subMap[status] || '');
+
+        if (status === 'qr' && data.qr) {
+            const qrImg = document.getElementById('qrImg');
+            qrImg.src   = data.qr;
+            document.getElementById('qrContainer').classList.add('show');
+        }
+
+        if (status === 'connected') {
+            stopPolling();
+        }
+
+    } catch(e) {
+        setStatus('error', 'Tidak bisa reach service. Pastikan server jalan.');
+    }
+}
+
+function startPolling() {
+    if (pollingTimer) return;
+    fetchStatus();
+    pollingTimer = setInterval(fetchStatus, 3000);
+}
+
+function stopPolling() {
+    if (pollingTimer) { clearInterval(pollingTimer); pollingTimer = null; }
+}
+
+// ══════════════════════════════════════════════
+// CONNECT / DISCONNECT
+// ══════════════════════════════════════════════
+async function connectSession() {
+    const { url, key, session } = getConfig();
+
+    if (!key)     return toast('Isi API Key dulu!', 'error');
+    if (!session) return toast('Isi Nama Sesi dulu!', 'error');
+
+    setStatus('connecting', 'Memulai sesi...');
+    document.getElementById('navService').textContent = new URL(url).host;
+
+    startPolling();
+    toast('Menghubungkan ke WA Service...');
+}
+
+async function disconnectSession() {
+    const { url, key, session } = getConfig();
+    if (!key || !session) return toast('Konfigurasi tidak lengkap', 'error');
+
+    if (!confirm(`Logout sesi '${session}'?`)) return;
+
+    stopPolling();
+
+    try {
+        const r = await fetch(`${url}/logout/${session}`, {
+            method: 'DELETE', headers: headers(key)
+        });
+        const data = await r.json();
+        setStatus('idle', '');
+        document.getElementById('qrContainer').classList.remove('show');
+        toast(r.ok ? 'Sesi berhasil diputus' : data.message, r.ok ? 'success' : 'error');
+    } catch(e) {
+        toast('Gagal logout: ' + e.message, 'error');
+    }
+}
+
+// ══════════════════════════════════════════════
+// KIRIM PESAN
+// ══════════════════════════════════════════════
+async function sendMessage() {
+    const { url, key, session } = getConfig();
+    const number  = document.getElementById('sendNumber').value.trim();
+    const message = document.getElementById('sendMessage').value.trim();
+
+    if (!key || !session) return toast('Isi konfigurasi di sidebar dulu', 'error');
+    if (!number)          return toast('Nomor tujuan tidak boleh kosong', 'error');
+    if (!message)         return toast('Pesan tidak boleh kosong', 'error');
+
+    try {
+        const r    = await fetch(`${url}/send`, {
+            method:  'POST',
+            headers: headers(key),
+            body:    JSON.stringify({ sessionName: session, number, message })
+        });
+        const data = await r.json();
+
+        addLog(data.success, number, message, data.message || data.error);
+
+        if (data.success) {
+            toast('Pesan terkirim! ✓');
+            document.getElementById('sendMessage').value = '';
+            document.getElementById('charCount').textContent = '0';
+        } else {
+            toast(data.message || 'Gagal kirim', 'error');
+        }
+    } catch(e) {
+        addLog(false, number, message, e.message);
+        toast('Error: ' + e.message, 'error');
+    }
+}
+
+function addLog(success, number, message, note) {
+    const scroll = document.getElementById('logScroll');
+    const empty  = document.getElementById('logEmpty');
+
+    if (empty) empty.remove();
+
+    logCount++;
+    const now  = new Date().toLocaleTimeString('id');
+    const item = document.createElement('div');
+    item.className = `log-item ${success ? 'success' : 'error'}`;
+    item.innerHTML = `
+        <div class="log-time">${now}</div>
+        <div class="log-msg">${success ? '✓' : '✗'} ${note || (success ? 'Terkirim' : 'Gagal')}</div>
+        <div class="log-to">→ ${number} — "${message.substring(0, 40)}${message.length > 40 ? '...' : ''}"</div>
+    `;
+    scroll.prepend(item);
+}
+
+// ══════════════════════════════════════════════
+// KONTAK
+// ══════════════════════════════════════════════
+async function loadContacts() {
+    const { url, key, session } = getConfig();
+    if (!key || !session) return toast('Isi konfigurasi dulu', 'error');
+
+    const stats = document.getElementById('contactStats');
+    const grid  = document.getElementById('contactGrid');
+
+    stats.textContent = 'Memuat kontak...';
+    grid.innerHTML    = '';
+
+    try {
+        const r    = await fetch(`${url}/contacts/${session}`, { headers: headers(key) });
+        const data = await r.json();
+
+        if (!r.ok) { toast(data.message || 'Gagal load kontak', 'error'); return; }
+
+        allContacts = data.data || [];
+        renderContacts(allContacts);
+        stats.innerHTML = `Total <strong>${allContacts.length}</strong> kontak tersimpan`;
+        toast(`${allContacts.length} kontak dimuat`);
+
+    } catch(e) {
+        toast('Error: ' + e.message, 'error');
+        stats.textContent = 'Gagal memuat kontak.';
+    }
+}
+
+function renderContacts(list) {
+    const grid = document.getElementById('contactGrid');
+    grid.innerHTML = '';
+
+    if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+            <div class="icon">👥</div>
+            <p>Tidak ada kontak yang cocok.</p>
+        </div>`;
+        return;
+    }
+
+    list.forEach(c => {
+        const initial = (c.name || c.id || '?')[0].toUpperCase();
+        const card    = document.createElement('div');
+        card.className = 'contact-card';
+        card.innerHTML = `
+            <div class="avatar">${initial}</div>
+            <div class="contact-info">
+                <div class="contact-name">${c.name || 'Tanpa Nama'}</div>
+                <div class="contact-num">${c.id}</div>
+            </div>
+        `;
+        // Klik kontak → isi otomatis ke form kirim
+        card.onclick = () => {
+            document.getElementById('sendNumber').value = c.id;
+            switchTab('send', document.querySelectorAll('.tab')[0]);
+            toast(`Nomor ${c.name || c.id} diisi ke form`);
+        };
+        grid.appendChild(card);
+    });
+}
+
+function filterContacts() {
+    const q = document.getElementById('searchContact').value.toLowerCase();
+    const filtered = allContacts.filter(c =>
+        (c.name || '').toLowerCase().includes(q) ||
+        (c.id   || '').toLowerCase().includes(q)
+    );
+    renderContacts(filtered);
+    document.getElementById('contactStats').innerHTML =
+        `Menampilkan <strong>${filtered.length}</strong> dari <strong>${allContacts.length}</strong> kontak`;
+}
+</script>
+</body>
+</html>

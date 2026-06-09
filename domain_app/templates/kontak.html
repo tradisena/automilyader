@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Kontak | Auto Click - Auto Milyader</title>
+    <style>
+        /* --- BASE STYLES --- */
+        :root {
+            --primary: #10B981; 
+            --bg-color: #F3F4F6;
+            --text-dark: #1F2937;
+            --text-gray: #6B7280;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #e5e7eb; 
+            color: var(--text-dark);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .mobile-container {
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            padding-bottom: 90px; 
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* --- HEADER --- */
+        .header {
+            background-color: var(--white);
+            color: var(--text-dark);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 24px;
+            margin-right: 15px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* --- TABS --- */
+        .tabs {
+            display: flex;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-gray);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* --- SEARCH BAR RAMPING --- */
+        .search-section {
+            padding: 12px 15px;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .search-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 8px 12px 8px 35px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 13px;
+            background-color: #F9FAFB;
+            outline: none;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        /* --- LIST KONTAK --- */
+        .contact-list {
+            padding: 5px 0;
+        }
+
+        .contact-item {
+            background-color: var(--white);
+            display: flex;
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+        }
+
+        .avatar-initial {
+            width: 40px;
+            height: 40px;
+            background-color: #E5E7EB;
+            color: var(--text-dark);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            font-size: 14px;
+            margin-right: 12px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .contact-num {
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        /* Badge Label / Tag */
+        .label-badge {
+            font-size: 10px;
+            background-color: #EEF2F6;
+            color: #4B5563;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+            margin-left: 6px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .label-badge.vip {
+            background-color: #FEF3C7;
+            color: #D97706;
+        }
+
+        .contact-action-dots {
+            color: var(--text-gray);
+            font-size: 18px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* --- FLOATING ACTION BUTTON (FAB MULTI) --- */
+        .fab-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: flex-end;
+            z-index: 100;
+        }
+
+        .fab-sub {
+            background-color: var(--white);
+            color: var(--text-dark);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+
+        .fab-main {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="mobile-container">
+    
+    <header class="header">
+        <a href="index.html" class="back-btn">‹</a>
+        <h1>Kelola Database Kontak</h1>
+    </header>
+
+    <div class="tabs">
+        <div class="tab active" id="tab-all" onclick="switchTab('all')">Semua Kontak (<span id="total-count">-</span>)</div>
+        <div class="tab" id="tab-group" onclick="switchTab('group')">Sesi WA</div>
+    </div>
+
+    <div class="search-section">
+        <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="search-input" placeholder="Cari nama atau nomor WA..." oninput="filterContacts()">
+        </div>
+        <select id="session-filter" style="width:100%;margin-top:8px;padding:8px 12px;border:1px solid var(--border);border-radius:20px;font-size:12px;background:#F9FAFB;outline:none;" onchange="loadContacts()">
+            <option value="">-- Pilih Sesi WA --</option>
+        </select>
+    </div>
+
+    <div class="contact-list" id="contact-list">
+        <div style="text-align:center;padding:40px;color:#6B7280;font-size:14px;">Pilih sesi WA untuk melihat kontak</div>
+    </div>
+
+    <div class="fab-container">
+        <div class="fab-sub" onclick="exportExcel()">📥 Export Excel</div>
+        <div class="fab-sub" onclick="alert('Fitur segera hadir!')">➕ Tambah Manual</div>
+        <div class="fab-main">👥</div>
+    </div>
+
+</div>
+
+<script src="wa-config.js"></script>
+<script>
+let allContacts = [];
+let currentTab = 'all';
+
+function switchTab(tab) {
+    currentTab = tab;
+    document.getElementById('tab-all').classList.toggle('active', tab === 'all');
+    document.getElementById('tab-group').classList.toggle('active', tab === 'group');
+    if (tab === 'group') renderSessions();
+    else loadContacts();
+}
+
+// ── Load daftar sesi untuk filter ─────────────────────────
+async function loadSessions() {
+    const sel = document.getElementById('session-filter');
+    try {
+        const data = await waFetch('/api/wa/sessions');
+        const sessions = data.sessions || [];
+        sel.innerHTML = '<option value="">-- Pilih Sesi WA --</option>' +
+            sessions.map(s => `<option value="${s.sessionName}">📱 ${s.sessionName} (${s.status})</option>`).join('');
+        if (sessions.length > 0) {
+            sel.value = sessions[0].sessionName;
+            loadContacts();
+        }
+    } catch(e) {}
+}
+
+// ── Load kontak dari sesi terpilih ─────────────────────────
+async function loadContacts() {
+    const sessionName = document.getElementById('session-filter').value;
+    const list = document.getElementById('contact-list');
+
+    if (!sessionName) {
+        list.innerHTML = '<div style="text-align:center;padding:40px;color:#6B7280;font-size:14px;">Pilih sesi WA untuk melihat kontak</div>';
+        return;
+    }
+
+    list.innerHTML = '<div style="text-align:center;padding:40px;color:#6B7280;font-size:14px;">⏳ Memuat kontak...</div>';
+
+    try {
+        const data = await waFetch(`/api/wa/contacts/${sessionName}`);
+        allContacts = data.data || [];
+        document.getElementById('total-count').textContent = allContacts.length;
+        renderContacts(allContacts);
+    } catch(e) {
+        list.innerHTML = '<div style="text-align:center;padding:20px;color:#EF4444;">❌ Gagal memuat kontak</div>';
+    }
+}
+
+// ── Render kontak ──────────────────────────────────────────
+function renderContacts(contacts) {
+    const list = document.getElementById('contact-list');
+    if (contacts.length === 0) {
+        list.innerHTML = '<div style="text-align:center;padding:40px;color:#6B7280;font-size:14px;">📭 Tidak ada kontak ditemukan</div>';
+        return;
+    }
+    const colors = ['#D1FAE5','#E0E7FF','#FEF3C7','#FCE7F3','#EDE9FE'];
+    const textColors = ['#10B981','#4338CA','#D97706','#DB2777','#7C3AED'];
+
+    list.innerHTML = contacts.map((c, i) => {
+        const initials = (c.name || c.id).slice(0,2).toUpperCase();
+        const ci = i % colors.length;
+        return `
+        <div class="contact-item">
+            <div class="avatar-initial" style="background-color:${colors[ci]};color:${textColors[ci]}">${initials}</div>
+            <div class="contact-info">
+                <div class="contact-name">${c.name || 'Tanpa Nama'}</div>
+                <div class="contact-num">+${c.id}</div>
+            </div>
+            <div class="contact-action-dots" onclick="contactMenu('${c.id}', '${c.name || ''}')">⋮</div>
+        </div>`;
+    }).join('');
+}
+
+// ── Filter pencarian ───────────────────────────────────────
+function filterContacts() {
+    const q = document.getElementById('search-input').value.toLowerCase();
+    const filtered = allContacts.filter(c =>
+        (c.name || '').toLowerCase().includes(q) || c.id.includes(q)
+    );
+    renderContacts(filtered);
+}
+
+// ── Render tab sesi ────────────────────────────────────────
+async function renderSessions() {
+    const list = document.getElementById('contact-list');
+    try {
+        const data = await waFetch('/api/wa/sessions');
+        const sessions = data.sessions || [];
+        list.innerHTML = sessions.map(s => `
+            <div class="contact-item" onclick="document.getElementById('session-filter').value='${s.sessionName}';switchTab('all')">
+                <div class="avatar-initial" style="background:#D1FAE5;color:#10B981">📱</div>
+                <div class="contact-info">
+                    <div class="contact-name">${s.sessionName}</div>
+                    <div class="contact-num">Status: ${s.status}</div>
+                </div>
+                <div class="contact-action-dots">›</div>
+            </div>`).join('') || '<div style="text-align:center;padding:40px;color:#6B7280">Tidak ada sesi aktif</div>';
+    } catch(e) {}
+}
+
+// ── Menu kontak ────────────────────────────────────────────
+function contactMenu(id, name) {
+    const action = confirm(`Kontak: ${name || id}\n\nKirim pesan WA sekarang?`);
+    if (action) {
+        const sessionName = document.getElementById('session-filter').value;
+        const msg = prompt('Isi pesan:');
+        if (msg) sendQuickMsg(sessionName, id, msg);
+    }
+}
+
+async function sendQuickMsg(sessionName, number, message) {
+    const res = await waFetch('/api/wa/send', {
+        method: 'POST',
+        body: JSON.stringify({ sessionName, number, message })
+    });
+    alert(res.success ? '✅ Pesan terkirim!' : '❌ Gagal: ' + res.message);
+}
+
+// ── Export Excel sederhana (CSV) ───────────────────────────
+function exportExcel() {
+    if (allContacts.length === 0) { alert('Tidak ada kontak untuk diekspor'); return; }
+    const csv = 'Nama,Nomor\n' + allContacts.map(c => `"${c.name || ''}","${c.id}"`).join('\n');
+    const blob = new Blob([csv], {type:'text/csv'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'kontak_wa.csv';
+    a.click();
+}
+
+// ── Init ───────────────────────────────────────────────────
+loadSessions();
+</script>
+</body>
+</html>

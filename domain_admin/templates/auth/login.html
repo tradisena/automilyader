@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Automilyader Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Urbanist', sans-serif; background-color: #020813; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center relative overflow-hidden">
+    
+    <div class="absolute top-[-10%] right-[-5%] w-96 h-96 bg-[#42ff87]/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-[-10%] left-[-5%] w-96 h-96 bg-[#8ebcff]/10 rounded-full blur-3xl"></div>
+
+    <div class="w-full max-w-md bg-[#07111f] border border-[#102743] rounded-2xl p-8 shadow-2xl z-10 relative backdrop-blur-sm">
+        
+        <div class="text-center mb-8">
+            <h1 class="text-[#42ff87] font-extrabold text-3xl tracking-widest uppercase mb-1 drop-shadow-md">Automilyader</h1>
+            <p class="text-xs text-gray-500 font-bold uppercase tracking-widest">Command Center Access</p>
+        </div>
+
+        {% with messages = get_flashed_messages(category_filter=["error"]) %}
+          {% if messages %}
+            <div class="bg-red-900/30 border border-red-500/50 text-red-400 px-4 py-3 rounded-xl mb-6 text-sm text-center">
+              {% for message in messages %}{{ message }}{% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/login" class="space-y-5">
+            <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Username</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-500">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <input type="text" name="username" required autocomplete="off" class="w-full bg-[#09192e] border border-[#17365d] rounded-xl py-3.5 pl-12 pr-4 text-white outline-none focus:border-[#8ebcff] focus:ring-1 focus:ring-[#8ebcff] transition">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Password</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-500">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <input type="password" name="password" required class="w-full bg-[#09192e] border border-[#17365d] rounded-xl py-3.5 pl-12 pr-4 text-white outline-none focus:border-[#8ebcff] focus:ring-1 focus:ring-[#8ebcff] transition">
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-gradient-to-r from-[#163b73] to-[#1b4f8f] hover:from-[#1b4f8f] hover:to-[#2365b5] text-white font-bold py-3.5 rounded-xl transition shadow-lg mt-6 border border-[#1b4f8f]">
+                <i class="fa-solid fa-right-to-bracket mr-2"></i> LOGIN KE SISTEM
+            </button>
+        </form>
+
+        <div class="mt-8 text-center border-t border-[#102743] pt-6">
+            <p class="text-[10px] text-gray-600 font-bold uppercase tracking-widest">
+                <i class="fa-solid fa-shield-halved mr-1 text-[#42ff87]"></i> Secured by Flask-Login
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>

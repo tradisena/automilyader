@@ -1,0 +1,93 @@
+📋 AUTOMILYADER - MASTER PROJECT BRIEF & AI INSTRUCTIONS (UPDATED)
+1. PROJECT OVERVIEW & CORE BUSINESS LOGIC
+
+Project Name: Auto Milyader Tools Cerdas Marketing Mindset Milyader.
+
+Objective: Sistem CRM dan Automasi Agentic AI berbasis WhatsApp untuk 20 pemasar elit guna mengonversi prospek high-end secara otomatis, efisien, dan terukur.
+
+Target Audience: PNS, Pengusaha (Business Owners), dan Ulama (Religious Leaders).
+
+Core Mechanics: * Setiap pemasar dibekali kuota 1,000 Token.
+
+Agentic AI bertugas memberikan Finance Power Scoring pada kontak dan mengeksekusi sekuens follow-up otomatis selama 10 hari (Day 1: Intro, Day 2: Edukasi, Day 5: Showcase, Day 10: Closing/Meetup).
+
+2. INFRASTRUCTURE & NETWORK TOPOLOGY (CRITICAL)
+Sistem dijalankan pada PC Server Lokal yang telah mendukung penuh arsitektur Docker dan automasi alur kerja menggunakan n8n. Seluruh layanan diekspos keluar menggunakan Cloudflare Tunnel dengan pemetaan port ketat.
+
+DILARANG KERAS mengubah atau menggunakan port berikut untuk menghindari bentrok dengan ekosistem aplikasi lokal yang sudah berjalan:
+
+Ekosistem evman.id:
+
+evman.id -> http://localhost:3000
+
+app.evman.id -> http://localhost:7000
+
+admin.evman.id -> http://localhost:9000
+
+Ekosistem deqbot.com:
+
+deqbot.com -> http://localhost:5050
+
+ai.deqbot.com -> http://localhost:8000
+
+trade.deqbot.com -> http://localhost:5000
+
+Ekosistem BARU (Auto Milyader):
+
+app.automilyader.com (User App Dashboard) -> Wajib running di http://localhost:8010
+
+admin.automilyader.com (Admin Command Center) -> Wajib running di http://localhost:8020
+
+3. WHATSAPP ENGINE CORE (NO THIRD PARTY)
+
+Sistem TIDAK MENGGUNAKAN layanan pihak ketiga seperti WAHA, Baileys publik mentah, atau API berbayar lainnya.
+
+Pengelolaan sesi, pairing, kirim-terima pesan, dan generator QR Code WhatsApp dikendalikan sepenuhnya secara mandiri melalui REST API buatan sendiri (Custom Self-Built REST API) yang tertanam pada sistem inti.
+
+4. FULL ARCHITECTURE & WORKSPACE STRUCTURE
+Berikut adalah struktur folder dan file riil yang berada di dalam lingkungan kerja C:\project\automilyader\ sesuai dengan tab Explorer aktif:
+
+Plaintext
+C:\project\automilyader\
+├── docker-compose.yml           # Konfigurasi orkestrasi container Docker
+├── ai_instructions.txt          # File dokumentasi instruksi AI
+├── Dokumen Teks Baru.txt        # Catatan temporary lokal
+├── Dokumen Teks Baru (2).txt    # Catatan temporary lokal
+├── test1.html                   # File pengujian layout statis admin
+├── test2.html                   # File pengujian layout statis user
+│
+├── shared_lib\                  # Modul logika bersama (Wajib package __init__.py)
+│   ├── ai_engine.py             # Pemrosesan prompts dan scoring target
+│   ├── db_connection.py         # Pooling koneksi ke SQLite database
+│   └── whatsapp_core.py         # Engine REST API internal untuk QR & Session WA
+│
+├── data\                        # Direktori penyimpanan data persisten
+│   └── database.sqlite          # Database utama aplikasi
+│
+├── domain_landing\              # Landing Page utama
+│   └── index.html               # Halaman statis automilyader.com
+│
+├── domain_app\                  # Aplikasi khusus User/Pemasar (Port 8010)
+│   ├── app.py                   # Flask backend aplikasi mobile user
+│   ├── Dockerfile               # Konfigurasi build image Docker user
+│   └── templates\               # Direktori template Jinja2 user
+│
+└── domain_admin\                # Aplikasi khusus Admin Master (Port 8020)
+    ├── app.py                   # Flask backend command center admin
+    ├── Dockerfile               # Konfigurasi build image Docker admin
+    └── templates\               # Direktori template Jinja2 admin (base_admin.html, dashboard.html)
+5. UI/UX DESIGN SYSTEM CONSTRAINTS
+
+Frontend Tech Stack: Murni menggunakan HTML5, CSS3 (CSS Variables), Vanilla JavaScript, dan FontAwesome. Dilarang menggunakan framework JS berat atau Tailwind CSS demi efisiensi render lokal.
+
+Admin Area Desktop-First (base_admin.html): Menggunakan tema gelap (Premium Luxury Aesthetic) dengan aksen warna utama Neon Lime (#DEFF9A). Dilengkapi Collapsible Sidebar berbasis LocalStorage JavaScript untuk menghemat ruang tabel data.
+
+User Area Mobile-First (base_user.html): Wajib menggunakan Bahasa Inggris Penuh (Full English Localization) untuk memberikan impresi premium. Navigasi wajib diletakkan di bawah (Floating Bottom Navigation) untuk kemudahan akses satu tangan pada perangkat mobile.
+
+6. STRICT MANDATE FOR AI AGENTS
+
+Never Conflict Ports: Selalu arahkan konfigurasi Flask admin ke port 8020 dan app ke port 8010. Jangan pernah memakai port 5000 atau port milik ekosistem evman.id / deqbot.com.
+
+Respect Template Inheritance: Setiap halaman baru yang dibuat di dalam folder templates wajib diturunkan dari base file masing-masing menggunakan sintaks Jinja2 ({% extends "base_admin.html" %} atau {% extends "base_user.html" %}).
+
+Isolate Component Logic: Modifikasi terkait database, manipulasi payload QR WhatsApp, dan interaksi LLM wajib diletakkan di dalam folder shared_lib, bukan ditulis langsung secara berulang di dalam berkas app.py masing-masing domain.

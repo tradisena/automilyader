@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page | Auto Click - Auto Milyader</title>
+    <style>
+        /* --- BASE STYLES --- */
+        :root {
+            --primary: #10B981; 
+            --bg-color: #F3F4F6;
+            --text-dark: #1F2937;
+            --text-gray: #6B7280;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #e5e7eb; 
+            color: var(--text-dark);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .mobile-container {
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            padding-bottom: 80px; 
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* --- HEADER --- */
+        .header {
+            background-color: var(--white);
+            color: var(--text-dark);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 24px;
+            margin-right: 15px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* --- MINI STATS (TOTAL TRAFFIC) --- */
+        .summary-box {
+            background-color: var(--text-dark);
+            color: var(--white);
+            margin: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-item h3 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .summary-item p {
+            font-size: 11px;
+            color: #9CA3AF;
+        }
+
+        /* --- LIST LANDING PAGE --- */
+        .lp-list {
+            padding: 0 15px;
+        }
+
+        .lp-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            border: 1px solid var(--border);
+        }
+
+        .lp-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .lp-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .lp-url-wrapper {
+            display: flex;
+            align-items: center;
+            background-color: #F3F4F6;
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .lp-url {
+            font-size: 12px;
+            color: #2563EB;
+            font-weight: 500;
+            text-decoration: none;
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .btn-copy {
+            background: none;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            padding-left: 8px;
+            color: var(--text-gray);
+        }
+
+        /* Bottom Row inside card */
+        .lp-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        .stat-badge {
+            background-color: #EFF6FF;
+            color: #2563EB;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* --- TOGGLE SWITCH (ON/OFF) --- */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 36px;
+            height: 20px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #ccc;
+            transition: .3s;
+            border-radius: 20px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: var(--primary); }
+        input:checked + .slider:before { transform: translateX(16px); }
+
+        /* --- FIXED BOTTOM BUTTON --- */
+        .bottom-action-wrapper {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            padding: 15px;
+            background-color: var(--white);
+            border-top: 1px solid var(--border);
+            z-index: 10;
+        }
+
+        .btn-add-lp {
+            display: block;
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+<div class="mobile-container">
+    
+    <header class="header">
+        <a href="index.html" class="back-btn">‹</a>
+        <h1>Halaman Landing Page</h1>
+    </header>
+
+    <div class="summary-box">
+        <div class="summary-item">
+            <h3>3</h3>
+            <p>Total Halaman</p>
+        </div>
+        <div class="summary-item" style="text-align: right;">
+            <h3>4.8k</h3>
+            <p>Total Klik Link</p>
+        </div>
+    </div>
+
+    <div class="lp-list">
+        
+        <div class="lp-card">
+            <div class="lp-top">
+                <div class="lp-title">Promo Kaos Polos Milyader</div>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="lp-url-wrapper">
+                <a href="#" class="lp-url">milyader.link/kaos-promo</a>
+                <button class="btn-copy" title="Salin Link">📋</button>
+            </div>
+            <div class="lp-bottom">
+                <div>Dilihat: <span class="stat-badge">2.4k kali</span></div>
+                <div>✏️ Edit Page</div>
+            </div>
+        </div>
+
+        <div class="lp-card">
+            <div class="lp-top">
+                <div class="lp-title">Ebook Gratis Digital Marketing</div>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="lp-url-wrapper">
+                <a href="#" class="lp-url">milyader.link/free-ebook-ai</a>
+                <button class="btn-copy" title="Salin Link">📋</button>
+            </div>
+            <div class="lp-bottom">
+                <div>Dilihat: <span class="stat-badge">1.9k kali</span></div>
+                <div>✏️ Edit Page</div>
+            </div>
+        </div>
+
+        <div class="lp-card" style="opacity: 0.7;">
+            <div class="lp-top">
+                <div class="lp-title">Pre-Order Kelas Auto-WA (Lama)</div>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="lp-url-wrapper">
+                <a href="#" class="lp-url" style="color: var(--text-gray);">milyader.link/po-wa-old</a>
+                <button class="btn-copy">📋</button>
+            </div>
+            <div class="lp-bottom">
+                <div>Dilihat: <span class="stat-badge" style="background-color: #F3F4F6; color: var(--text-gray);">512 kali</span></div>
+                <div>✏️ Edit Page</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="bottom-action-wrapper">
+        <a href="#" class="btn-add-lp">+ Buat Landing Page Baru</a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maps Scraper | Auto Click - Auto Milyader</title>
+    <style>
+        /* --- BASE STYLES --- */
+        :root {
+            --primary: #10B981; 
+            --bg-color: #F3F4F6;
+            --text-dark: #1F2937;
+            --text-gray: #6B7280;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #e5e7eb; 
+            color: var(--text-dark);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .mobile-container {
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            padding-bottom: 80px; 
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* --- HEADER --- */
+        .header {
+            background-color: var(--white);
+            color: var(--text-dark);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 24px;
+            margin-right: 15px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* --- FORM PENCARIAN --- */
+        .search-card {
+            background-color: var(--white);
+            margin: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            background-color: #F9FAFB;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            background-color: var(--white);
+        }
+
+        .btn-search {
+            width: 100%;
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- STATUS & HASIL --- */
+        .result-header {
+            padding: 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .result-header h2 {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .badge-count {
+            background-color: #D1FAE5;
+            color: #065F46;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        /* --- LIST KARTU PROSPEK --- */
+        .result-list {
+            padding: 0 15px;
+        }
+
+        .lead-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .lead-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .lead-detail {
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lead-phone {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .btn-wa-small {
+            background-color: #E6F4EA;
+            color: #166534;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* --- FIXED BOTTOM ACTION --- */
+        .bottom-action {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--white);
+            padding: 15px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background-color: var(--white);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+    </style>
+</head>
+<body>
+
+<div class="mobile-container">
+    
+    <header class="header">
+        <a href="index.html" class="back-btn">‹</a>
+        <h1>Scraper Google Maps</h1>
+    </header>
+
+    <div class="search-card">
+        <div class="form-group">
+            <label class="form-label">Kata Kunci (Bisnis/Profesi)</label>
+            <input type="text" class="form-input" placeholder="Contoh: Apotek, Kedai Kopi, Klinik...">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Lokasi / Kota</label>
+            <input type="text" class="form-input" placeholder="Contoh: Jakarta Selatan">
+        </div>
+        <button class="btn-search">🔍 Mulai Cari Data</button>
+    </div>
+
+    <div class="result-header">
+        <h2>Hasil Pencarian (Mockup)</h2>
+        <span class="badge-count">Ditemukan 24 Nomor</span>
+    </div>
+
+    <div class="result-list">
+        
+        <div class="lead-card">
+            <div class="lead-name">Klinik Sehat Selalu</div>
+            <div class="lead-detail">⭐ 4.8 (120 Ulasan)</div>
+            <div class="lead-detail">📍 Jl. Sudirman No. 45, Jaksel</div>
+            <div class="lead-phone">
+                📞 +62 812-9999-0001
+                <button class="btn-wa-small">Chat WA</button>
+            </div>
+        </div>
+
+        <div class="lead-card">
+            <div class="lead-name">Apotek Berkah Farma</div>
+            <div class="lead-detail">⭐ 4.5 (85 Ulasan)</div>
+            <div class="lead-detail">📍 Jl. Gatot Subroto Kav. 2</div>
+            <div class="lead-phone">
+                📞 +62 856-7777-8888
+                <button class="btn-wa-small">Chat WA</button>
+            </div>
+        </div>
+
+        <div class="lead-card">
+            <div class="lead-name">Klinik Gigi Smile</div>
+            <div class="lead-detail">⭐ 4.9 (210 Ulasan)</div>
+            <div class="lead-detail">📍 Kemang Raya No. 10</div>
+            <div class="lead-phone">
+                📞 +62 811-2222-3333
+                <button class="btn-wa-small">Chat WA</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="bottom-action">
+        <button class="btn btn-outline">📥 Export Excel</button>
+        <button class="btn btn-primary">💾 Simpan ke Kontak</button>
+    </div>
+
+</div>
+
+</body>
+</html>

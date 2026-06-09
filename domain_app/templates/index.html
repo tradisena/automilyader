@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Klik AI - Mobile Dashboard</title>
+    <style>
+        /* Menggunakan font sistem yang bersih */
+        :root {
+            --primary: #10B981; /* Hijau WA */
+            --bg-color: #F3F4F6;
+            --text-dark: #1F2937;
+            --text-gray: #6B7280;
+            --white: #FFFFFF;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            /* Pembatasan lebar agar rapi jika dibuka di PC */
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: #e5e7eb; /* Latar luar layar HP */
+        }
+        .mobile-container {
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            padding-bottom: 70px; /* Jarak untuk bottom nav */
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        /* --- 1. HEADER --- */
+        .header {
+            background-color: var(--white);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #E5E7EB;
+        }
+        .profile-area h1 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .device-status {
+            display: inline-flex;
+            align-items: center;
+            background-color: #D1FAE5;
+            color: #065F46;
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            margin-top: 4px;
+        }
+        .device-status .dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+        .notification {
+            font-size: 24px;
+        }
+        /* --- 2. STATISTIK (Slider Horizontal) --- */
+        .stats-container {
+            display: flex;
+            overflow-x: auto;
+            padding: 20px;
+            gap: 15px;
+            scrollbar-width: none; /* Sembunyikan scrollbar di Firefox */
+        }
+        .stats-container::-webkit-scrollbar {
+            display: none; /* Sembunyikan scrollbar di Chrome/Safari */
+        }
+        .stat-card {
+            background-color: var(--white);
+            min-width: 140px;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .stat-card h3 {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        .stat-card p {
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+        /* --- 3. QUICK ACTIONS (Grid Menu) --- */
+        .section-title {
+            padding: 0 20px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            margin-top: 5px;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 0 20px;
+        }
+        .menu-item {
+            background-color: var(--white);
+            padding: 15px 10px;
+            border-radius: 12px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-dark);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.1s;
+        }
+        .menu-item:active {
+            transform: scale(0.95);
+        }
+        .menu-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .menu-item span {
+            font-size: 12px;
+            font-weight: 500;
+            display: block;
+        }
+        /* --- 4. BOTTOM NAVIGATION --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-top: 1px solid #E5E7EB;
+            z-index: 1000;
+        }
+        .nav-item {
+            text-decoration: none;
+            color: var(--text-gray);
+            text-align: center;
+            font-size: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .nav-item.active {
+            color: var(--primary);
+        }
+        .nav-item .icon {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <header class="header">
+            <div class="profile-area">
+                <h1>Halo, Pengguna!</h1>
+                <div class="device-status">
+                    <div class="dot"></div>
+                    1 Device Aktif
+                </div>
+            </div>
+            <div class="notification">🔔</div>
+        </header>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>1,204</h3>
+                <p>Pesan Terkirim</p>
+            </div>
+            <div class="stat-card">
+                <h3>45</h3>
+                <p>Auto-Reply Aktif</p>
+            </div>
+            <div class="stat-card">
+                <h3>8,500</h3>
+                <p>Sisa Kuota API</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Fitur Utama</h2>
+        <div class="menu-grid">
+            <a href="/device" class="menu-item">
+                <div class="menu-icon">📱</div>
+                <span>Devices</span>
+            </a>
+            <a href="/automation" class="menu-item">
+                <div class="menu-icon">🤖</div>
+                <span>Auto Reply</span>
+            </a>
+            <a href="/broadcast" class="menu-item">
+                <div class="menu-icon">📢</div>
+                <span>Broadcast</span>
+            </a>
+            <a href="/kontak" class="menu-item">
+                <div class="menu-icon">👥</div>
+                <span>Kontak</span>
+            </a>
+            <a href="/maps-scraper" class="menu-item">
+                <div class="menu-icon">📍</div>
+                <span>Scraper</span>
+            </a>
+            <a href="/landing-page" class="menu-item">
+                <div class="menu-icon">🌐</div>
+                <span>Web/LP</span>
+            </a>
+        </div>
+        <br><br>
+
+        <div id="qr-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:2000;justify-content:center;align-items:center;">
+            <div style="background:#fff;border-radius:16px;padding:24px;text-align:center;max-width:300px;width:90%;">
+                <h3 style="margin-bottom:8px;font-size:16px;">Scan QR WhatsApp</h3>
+                <p id="qr-session-label" style="font-size:12px;color:#6B7280;margin-bottom:12px;"></p>
+                <div id="qr-image-wrap" style="min-height:200px;display:flex;align-items:center;justify-content:center;">
+                    <p style="color:#6B7280;font-size:13px;">Memuat QR...</p>
+                </div>
+                <button onclick="document.getElementById('qr-modal').style.display='none'" style="margin-top:16px;width:100%;padding:10px;background:#10B981;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;">Tutup</button>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <a href="/" class="nav-item active">
+                <div class="icon">🏠</div>
+                <span>Home</span>
+            </a>
+            <a href="/pesan" class="nav-item">
+                <div class="icon">✉️</div>
+                <span>Pesan</span>
+            </a>
+            <a href="/automation" class="nav-item">
+                <div class="icon">⚡</div>
+                <span>Automasi</span>
+            </a>
+            <a href="/akun" class="nav-item">
+                <div class="icon">👤</div>
+                <span>Akun</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="wa-config.js"></script>
+    <script>
+        // ── Dashboard: load stats dari WA Service ────────────────
+        async function loadDashboard() {
+            try {
+                const data = await waFetch('/api/wa/sessions');
+                const sessions = data.sessions || [];
+                const connected = sessions.filter(s => s.status === 'connected');
+
+                // Update device aktif
+                document.querySelector('.device-status').innerHTML = `<div class="dot"></div>${connected.length} Device Aktif`;
+
+                // Update stat cards
+                const statCards = document.querySelectorAll('.stat-card');
+                if (statCards[2]) {
+                    statCards[2].querySelector('h3').textContent = sessions.length;
+                    statCards[2].querySelector('p').textContent = 'Total Sesi WA';
+                }
+            } catch(e) {
+                document.querySelector('.device-status').innerHTML = `<div class="dot" style="background:#EF4444"></div>Service Offline`;
+            }
+        }
+        loadDashboard();
+    </script>
+</body>
+</html>

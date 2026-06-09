@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp API - Test Panel</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0f1923; color: #e0e0e0; min-height: 100vh; padding: 24px; }
+        h1 { color: #25d366; margin-bottom: 4px; font-size: 1.4rem; }
+        .subtitle { color: #666; font-size: 0.85rem; margin-bottom: 24px; }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media(max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+
+        .card { background: #1a2733; border-radius: 12px; padding: 20px; border: 1px solid #2a3a4a; }
+        .card h2 { font-size: 0.95rem; color: #25d366; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 1px; }
+
+        label { font-size: 0.8rem; color: #888; display: block; margin-bottom: 4px; margin-top: 10px; }
+        input, textarea {
+            width: 100%; padding: 9px 12px; background: #0f1923;
+            border: 1px solid #2a3a4a; border-radius: 8px; color: #e0e0e0;
+            font-size: 0.9rem; outline: none;
+        }
+        input:focus, textarea:focus { border-color: #25d366; }
+        textarea { resize: vertical; min-height: 80px; }
+
+        button {
+            margin-top: 14px; width: 100%; padding: 10px;
+            background: #25d366; color: #000; font-weight: 700;
+            border: none; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+        }
+        button:hover { background: #1fb855; }
+        button.danger { background: #e53935; color: #fff; }
+        button.danger:hover { background: #c62828; }
+
+        .result {
+            margin-top: 12px; padding: 10px 12px; background: #0f1923;
+            border-radius: 8px; font-size: 0.8rem; color: #aaa;
+            border: 1px solid #2a3a4a; min-height: 40px; word-break: break-all;
+        }
+        .result.ok { border-color: #25d366; color: #25d366; }
+        .result.err { border-color: #e53935; color: #e53935; }
+
+        /* QR Area */
+        .qr-wrap { text-align: center; margin-top: 10px; }
+        .qr-wrap img { width: 220px; height: 220px; border-radius: 12px; border: 3px solid #25d366; }
+        .status-badge {
+            display: inline-block; margin-top: 8px; padding: 4px 12px;
+            border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+        }
+        .badge-connecting { background: #ff9800; color: #000; }
+        .badge-qr         { background: #2196f3; color: #fff; }
+        .badge-connected  { background: #25d366; color: #000; }
+        .badge-logged_out { background: #e53935; color: #fff; }
+
+        /* Sessions table */
+        table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 8px; }
+        th { text-align: left; color: #666; padding: 6px 8px; border-bottom: 1px solid #2a3a4a; }
+        td { padding: 6px 8px; border-bottom: 1px solid #1a2733; }
+    </style>
+</head>
+<body>
+
+<h1>🟢 WhatsApp API — Test Panel</h1>
+<p class="subtitle">Hanya untuk testing lokal. Jangan expose ke publik tanpa proteksi.</p>
+
+<div class="grid">
+
+    <!-- ── CARD 1: Koneksi QR ── -->
+    <div class="card">
+        <h2>📱 Koneksi QR</h2>
+        <label>API Key</label>
+        <input type="text" id="apiKey" placeholder="Isi API Key dari .env" />
+        <label>Nama Sesi</label>
+        <input type="text" id="sessionName" value="test01" />
+        <button onclick="startSession()">Mulai / Cek Sesi</button>
+
+        <div class="qr-wrap" id="qrWrap" style="display:none">
+            <img id="qrImg" src="" alt="QR Code" />
+            <br>
+            <span id="statusBadge" class="status-badge">-</span>
+        </div>
+        <div class="result" id="statusResult">Tekan tombol untuk mulai...</div>
+
+        <!-- Auto polling -->
+        <button onclick="togglePolling()" id="pollBtn" style="background:#1565c0;color:#fff;margin-top:8px">
+            ▶ Auto Polling (tiap 3 detik)
+        </button>
+    </div>
+
+    <!-- ── CARD 2: Kirim Pesan ── -->
+    <div class="card">
+        <h2>📤 Kirim Pesan</h2>
+        <label>Nama Sesi</label>
+        <input type="text" id="sendSession" value="test01" />
+        <label>Nomor Tujuan (628xxx / 08xxx)</label>
+        <input type="text" id="sendNumber" placeholder="628123456789" />
+        <label>Pesan</label>
+        <textarea id="sendMessage" placeholder="Tulis pesan..."></textarea>
+        <button onclick="sendMsg()">Kirim Pesan</button>
+        <div class="result" id="sendResult">-</div>
+    </div>
+
+    <!-- ── CARD 3: List Sessions ── -->
+    <div class="card">
+        <h2>📋 Semua Sesi Aktif</h2>
+        <button onclick="listSessions()">Refresh List Sesi</button>
+        <div id="sessionsList" class="result">-</div>
+    </div>
+
+    <!-- ── CARD 4: Logout ── -->
+    <div class="card">
+        <h2>🔌 Logout Sesi</h2>
+        <label>Nama Sesi yang mau di-logout</label>
+        <input type="text" id="logoutSession" value="test01" />
+        <button class="danger" onclick="logoutSession()">Logout & Hapus Sesi</button>
+        <div class="result" id="logoutResult">-</div>
+    </div>
+
+</div>
+
+<script>
+    const BASE = 'http://localhost:3001/api/wa';
+    let pollingInterval = null;
+
+    function getKey() { return document.getElementById('apiKey').value.trim(); }
+    function headers() { return { 'Content-Type': 'application/json', 'x-api-key': getKey() }; }
+
+    async function startSession() {
+        const name = document.getElementById('sessionName').value.trim();
+        if (!name) return alert('Isi nama sesi!');
+        const el = document.getElementById('statusResult');
+        el.className = 'result';
+        el.textContent = 'Memuat...';
+        await fetchStatus(name);
+    }
+
+    async function fetchStatus(name) {
+        try {
+            const r = await fetch(`${BASE}/status/${name}`, { headers: headers() });
+            const data = await r.json();
+            const el = document.getElementById('statusResult');
+            const badge = document.getElementById('statusBadge');
+            const qrWrap = document.getElementById('qrWrap');
+            const qrImg = document.getElementById('qrImg');
+
+            el.textContent = JSON.stringify(data, null, 2);
+            el.className = r.ok ? 'result ok' : 'result err';
+
+            badge.textContent = data.status || '-';
+            badge.className = `status-badge badge-${data.status}`;
+            qrWrap.style.display = 'block';
+
+            if (data.qr) {
+                qrImg.src = data.qr;
+                qrImg.style.display = 'block';
+            } else {
+                qrImg.style.display = 'none';
+            }
+        } catch(e) {
+            document.getElementById('statusResult').className = 'result err';
+            document.getElementById('statusResult').textContent = 'Error: ' + e.message + '\n(Pastikan server berjalan di port 3001)';
+        }
+    }
+
+    function togglePolling() {
+        const btn = document.getElementById('pollBtn');
+        const name = document.getElementById('sessionName').value.trim();
+        if (pollingInterval) {
+            clearInterval(pollingInterval);
+            pollingInterval = null;
+            btn.textContent = '▶ Auto Polling (tiap 3 detik)';
+            btn.style.background = '#1565c0';
+        } else {
+            pollingInterval = setInterval(() => fetchStatus(name), 3000);
+            btn.textContent = '⏹ Stop Polling';
+            btn.style.background = '#e65100';
+        }
+    }
+
+    async function sendMsg() {
+        const el = document.getElementById('sendResult');
+        el.className = 'result'; el.textContent = 'Mengirim...';
+        try {
+            const r = await fetch(`${BASE}/send`, {
+                method: 'POST', headers: headers(),
+                body: JSON.stringify({
+                    sessionName: document.getElementById('sendSession').value.trim(),
+                    number: document.getElementById('sendNumber').value.trim(),
+                    message: document.getElementById('sendMessage').value.trim()
+                })
+            });
+            const data = await r.json();
+            el.textContent = JSON.stringify(data, null, 2);
+            el.className = r.ok && data.success ? 'result ok' : 'result err';
+        } catch(e) { el.className = 'result err'; el.textContent = 'Error: ' + e.message; }
+    }
+
+    async function listSessions() {
+        const el = document.getElementById('sessionsList');
+        el.textContent = 'Memuat...'; el.className = 'result';
+        try {
+            const r = await fetch(`${BASE}/sessions`, { headers: headers() });
+            const data = await r.json();
+            if (!data.sessions || data.sessions.length === 0) {
+                el.textContent = 'Tidak ada sesi aktif.'; return;
+            }
+            let html = '<table><tr><th>Nama Sesi</th><th>Status</th><th>Connected At</th></tr>';
+            data.sessions.forEach(s => {
+                html += `<tr><td>${s.sessionName}</td><td>${s.status}</td><td>${s.connectedAt || '-'}</td></tr>`;
+            });
+            html += '</table>';
+            el.innerHTML = html; el.className = 'result ok';
+        } catch(e) { el.className = 'result err'; el.textContent = 'Error: ' + e.message; }
+    }
+
+    async function logoutSession() {
+        const name = document.getElementById('logoutSession').value.trim();
+        if (!confirm(`Yakin logout sesi '${name}'?`)) return;
+        const el = document.getElementById('logoutResult');
+        el.textContent = 'Memproses...'; el.className = 'result';
+        try {
+            const r = await fetch(`${BASE}/logout/${name}`, { method: 'DELETE', headers: headers() });
+            const data = await r.json();
+            el.textContent = JSON.stringify(data, null, 2);
+            el.className = r.ok ? 'result ok' : 'result err';
+        } catch(e) { el.className = 'result err'; el.textContent = 'Error: ' + e.message; }
+    }
+</script>
+</body>
+</html>

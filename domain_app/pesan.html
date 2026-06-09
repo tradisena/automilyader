@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan | Auto Click - Auto Milyader</title>
+    <style>
+        /* --- BASE STYLES (Sama dengan index.html) --- */
+        :root {
+            --primary: #10B981; 
+            --primary-light: #D1FAE5;
+            --bg-color: #F3F4F6;
+            --text-dark: #1F2937;
+            --text-gray: #6B7280;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #e5e7eb; 
+            color: var(--text-dark);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .mobile-container {
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            padding-bottom: 70px; 
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* --- HEADER KHUSUS HALAMAN PESAN --- */
+        .header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .header-icons span {
+            margin-left: 15px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* --- TABS KATEGORI PESAN --- */
+        .tabs {
+            display: flex;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 64px; /* di bawah header */
+            z-index: 9;
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-gray);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* --- DAFTAR CHAT (LIST) --- */
+        .chat-list {
+            padding: 10px 0;
+        }
+
+        .chat-item {
+            background-color: var(--white);
+            display: flex;
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+
+        .chat-item:active {
+            background-color: var(--bg-color);
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .chat-content {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        .chat-header h3 {
+            font-size: 15px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .chat-header .time {
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        .chat-message {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-message p {
+            font-size: 13px;
+            color: var(--text-gray);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding-right: 10px;
+        }
+
+        /* Label Tag untuk Bot/Broadcast */
+        .tag {
+            font-size: 10px;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .tag.bot {
+            background-color: #E0E7FF;
+            color: #4338CA;
+        }
+
+        .tag.bc {
+            background-color: #FEF3C7;
+            color: #B45309;
+        }
+
+        .unread {
+            background-color: var(--primary);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        /* --- FLOATING ACTION BUTTON (FAB) --- */
+        .fab {
+            position: absolute;
+            bottom: 90px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        /* --- BOTTOM NAVIGATION (Sama dengan index.html) --- */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background-color: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: var(--text-gray);
+            text-align: center;
+            font-size: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item .icon {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="mobile-container">
+    
+    <header class="header">
+        <h1>Pesan Masuk</h1>
+        <div class="header-icons">
+            <span>🔍</span>
+            <span>⋮</span>
+        </div>
+    </header>
+
+    <div class="tabs">
+        <div class="tab active">Semua</div>
+        <div class="tab">Auto-Reply</div>
+        <div class="tab">Broadcast</div>
+    </div>
+
+    <div class="chat-list">
+        
+        <div class="chat-item">
+            <div class="avatar">B</div>
+            <div class="chat-content">
+                <div class="chat-header">
+                    <h3>Budi Santoso</h3>
+                    <span class="time" style="color: var(--primary); font-weight: bold;">10:45</span>
+                </div>
+                <div class="chat-message">
+                    <p>Halo, apakah promo masih berlaku?</p>
+                    <div class="unread">2</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-item">
+            <div class="avatar" style="background-color: #E0E7FF; color: #4338CA;">A</div>
+            <div class="chat-content">
+                <div class="chat-header">
+                    <h3>Anita (Prospek)</h3>
+                    <span class="time">Kemarin</span>
+                </div>
+                <div class="chat-message">
+                    <p>Terima kasih infonya kak...</p>
+                    <span class="tag bot">🤖 Bot</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-item">
+            <div class="avatar" style="background-color: #FEF3C7; color: #B45309;">G</div>
+            <div class="chat-content">
+                <div class="chat-header">
+                    <h3>Grup Reseller VIP</h3>
+                    <span class="time">Senin</span>
+                </div>
+                <div class="chat-message">
+                    <p>✓✓ Katalog terbaru bulan ini...</p>
+                    <span class="tag bc">📢 Broadcast</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-item">
+            <div class="avatar">08</div>
+            <div class="chat-content">
+                <div class="chat-header">
+                    <h3>+62 812-3456-7890</h3>
+                    <span class="time">22 Mei</span>
+                </div>
+                <div class="chat-message">
+                    <p>Saya mau order paket Milyader 1</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="fab" onclick="openSendModal()">
+        💬
+    </div>
+
+    <!-- Modal Kirim Pesan -->
+    <div id="modal-send" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:2000;justify-content:center;align-items:flex-end;">
+        <div style="background:#fff;border-radius:20px 20px 0 0;padding:24px;width:100%;max-width:480px;">
+            <h3 style="font-size:16px;margin-bottom:16px;">💬 Kirim Pesan Baru</h3>
+            <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px;">Device</label>
+            <select id="send-session" style="width:100%;padding:10px;border:1px solid #E5E7EB;border-radius:8px;font-size:13px;margin-bottom:10px;outline:none;">
+                <option value="">⏳ Memuat...</option>
+            </select>
+            <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px;">Nomor WA Tujuan</label>
+            <input id="send-number" type="tel" placeholder="Contoh: 628123456789"
+                style="width:100%;padding:10px;border:1px solid #E5E7EB;border-radius:8px;font-size:13px;margin-bottom:10px;outline:none;">
+            <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px;">Pesan</label>
+            <textarea id="send-message" placeholder="Ketik pesan..."
+                style="width:100%;padding:10px;border:1px solid #E5E7EB;border-radius:8px;font-size:13px;min-height:80px;resize:none;outline:none;margin-bottom:14px;"></textarea>
+            <div style="display:flex;gap:10px;">
+                <button onclick="closeSendModal()" style="flex:1;padding:12px;border:1px solid #E5E7EB;border-radius:8px;font-weight:600;background:#fff;cursor:pointer;">Batal</button>
+                <button id="btn-do-send" onclick="doSendMessage()" style="flex:1;padding:12px;background:#10B981;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;">Kirim ✉️</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <div class="icon">🏠</div>
+            <span>Home</span>
+        </a>
+        <a href="pesan.html" class="nav-item active">
+            <div class="icon">✉️</div>
+            <span>Pesan</span>
+        </a>
+        <a href="automation.html" class="nav-item">
+            <div class="icon">⚡</div>
+            <span>Automasi</span>
+        </a>
+        <a href="akun.html" class="nav-item">
+            <div class="icon">👤</div>
+            <span>Akun</span>
+        </a>
+    </nav>
+
+</div>
+
+<script src="wa-config.js"></script>
+<script>
+async function openSendModal() {
+    document.getElementById('modal-send').style.display = 'flex';
+    // Load sessions
+    try {
+        const data = await waFetch('/api/wa/sessions');
+        const connected = (data.sessions || []).filter(s => s.status === 'connected');
+        const sel = document.getElementById('send-session');
+        sel.innerHTML = connected.length > 0
+            ? connected.map(s => `<option value="${s.sessionName}">📱 ${s.sessionName}</option>`).join('')
+            : '<option value="">⚠️ Tidak ada device aktif</option>';
+    } catch(e) {}
+}
+
+function closeSendModal() {
+    document.getElementById('modal-send').style.display = 'none';
+}
+
+async function doSendMessage() {
+    const sessionName = document.getElementById('send-session').value;
+    const number = document.getElementById('send-number').value.trim();
+    const message = document.getElementById('send-message').value.trim();
+
+    if (!sessionName || !number || !message) {
+        alert('Semua field wajib diisi!'); return;
+    }
+
+    const btn = document.getElementById('btn-do-send');
+    btn.disabled = true; btn.textContent = 'Mengirim...';
+
+    try {
+        const res = await waFetch('/api/wa/send', {
+            method: 'POST',
+            body: JSON.stringify({ sessionName, number, message })
+        });
+        if (res.success) {
+            alert('✅ Pesan berhasil dikirim!');
+            closeSendModal();
+            document.getElementById('send-number').value = '';
+            document.getElementById('send-message').value = '';
+        } else {
+            alert('❌ Gagal: ' + res.message);
+        }
+    } catch(e) {
+        alert('❌ Error: ' + e.message);
+    }
+
+    btn.disabled = false; btn.textContent = 'Kirim ✉️';
+}
+</script>
+</body>
+</html>
